@@ -3,6 +3,7 @@ import axios from 'axios';
 import AuthContext from '../context/AuthContext';
 import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router-dom';
+import { API_URL } from '../config';
 
 const AddFood = () => {
     const [name, setName] = useState('');
@@ -16,7 +17,7 @@ const AddFood = () => {
         e.preventDefault();
         try {
             const config = { headers: { Authorization: `Bearer ${user.token}` } };
-            await axios.post('http://localhost:5000/api/food', { name, price, image, category }, config);
+            await axios.post(`${API_URL}/food`, { name, price, image, category }, config);
             toast.success('Food Added Successfully');
             navigate('/admin');
         } catch (error) {

@@ -4,6 +4,7 @@ import AuthContext from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { toast } from 'react-toastify';
+import { API_URL } from '../config';
 
 const Cart = () => {
     const { cart, removeFromCart, clearCart } = useContext(CartContext);
@@ -22,7 +23,7 @@ const Cart = () => {
             const config = { headers: { Authorization: `Bearer ${user.token}` } };
             const orderItems = cart.map(item => ({ foodId: item._id, qty: item.qty }));
             
-            await axios.post('http://localhost:5000/api/orders', {
+            await axios.post(`${API_URL}/orders`, {
                 items: orderItems,
                 totalAmount: total
             }, config);

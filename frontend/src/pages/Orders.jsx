@@ -2,6 +2,7 @@ import React, { useEffect, useState, useContext } from 'react';
 import axios from 'axios';
 import AuthContext from '../context/AuthContext';
 import { toast } from 'react-toastify';
+import { API_URL } from '../config';
 
 const Orders = () => {
     const [orders, setOrders] = useState([]);
@@ -11,7 +12,7 @@ const Orders = () => {
         const fetchOrders = async () => {
             try {
                 const config = { headers: { Authorization: `Bearer ${user.token}` } };
-                const { data } = await axios.get('http://localhost:5000/api/orders/myorders', config);
+                const { data } = await axios.get(`${API_URL}/orders/myorders`, config);
                 setOrders(data);
             } catch (error) {
                 toast.error('Failed to fetch orders');
@@ -60,7 +61,7 @@ const Orders = () => {
                                         if(window.confirm('Delete this order history?')) {
                                             try {
                                                 const config = { headers: { Authorization: `Bearer ${user.token}` } };
-                                                await axios.delete(`http://localhost:5000/api/orders/${order._id}`, config);
+                                                await axios.delete(`${API_URL}/orders/${order._id}`, config);
                                                 toast.success('Order Deleted');
                                                 setOrders(orders.filter(o => o._id !== order._id));
                                             } catch (err) {

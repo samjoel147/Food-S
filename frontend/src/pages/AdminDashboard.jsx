@@ -3,6 +3,7 @@ import axios from 'axios';
 import AuthContext from '../context/AuthContext';
 import { toast } from 'react-toastify';
 import { Link } from 'react-router-dom';
+import { API_URL } from '../config';
 
 const AdminDashboard = () => {
     const [orders, setOrders] = useState([]);
@@ -17,10 +18,10 @@ const AdminDashboard = () => {
         if (!user) return;
         const fetchData = async () => {
             try {
-                const orderRes = await axios.get('http://localhost:5000/api/orders', config);
-                const foodRes = await axios.get('http://localhost:5000/api/food');
+                const orderRes = await axios.get(`${API_URL}/orders`, config);
+                const foodRes = await axios.get(`${API_URL}/food`);
                 // Fetch secret key
-                const secretRes = await axios.get('http://localhost:5000/api/config/secret-key', config);
+                const secretRes = await axios.get(`${API_URL}/config/secret-key`, config);
                 
                 setOrders(orderRes.data);
                 setFoods(foodRes.data);
@@ -34,7 +35,7 @@ const AdminDashboard = () => {
 
     const handleStatusUpdate = async (id, status) => {
         try {
-            await axios.put(`http://localhost:5000/api/orders/${id}`, { status }, config);
+            await axios.put(`${API_URL}/orders/${id}`, { status }, config);
             toast.success('Order Status Updated');
             setOrders(orders.map(o => o._id === id ? { ...o, status } : o));
         } catch (error) {
@@ -45,7 +46,7 @@ const AdminDashboard = () => {
     const handleDeleteFood = async (id) => {
         if (window.confirm('Are you sure?')) {
             try {
-                await axios.delete(`http://localhost:5000/api/food/${id}`, config);
+                await axios.delete(`${API_URL}/food/${id}`, config);
                 toast.success('Food Deleted');
                 setFoods(foods.filter(f => f._id !== id));
             } catch (error) {
@@ -57,7 +58,7 @@ const AdminDashboard = () => {
     const handleUpdateSecret = async (e) => {
         e.preventDefault();
         try {
-            const { data } = await axios.put('http://localhost:5000/api/config/secret-key', { secretKey: newSecretKey }, config);
+            const { data } = await axios.put(`${API_URL}/config/secret-key`, { secretKey: newSecretKey }, config);
             toast.success('Secret Key Updated');
             setSecretKey(data.secretKey);
             setNewSecretKey('');
@@ -72,7 +73,7 @@ const AdminDashboard = () => {
         e.preventDefault();
         try {
             const { _id, name, price, image, category } = editingFood;
-            const { data } = await axios.put(`http://localhost:5000/api/food/${_id}`, { name, price, image, category }, config);
+            const { data } = await axios.put(`${API_URL}/food/${_id}`, { name, price, image, category }, config);
             toast.success('Food Updated');
             setFoods(foods.map(f => f._id === _id ? data : f));
             setEditingFood(null);

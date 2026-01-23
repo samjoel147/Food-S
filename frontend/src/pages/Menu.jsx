@@ -2,6 +2,7 @@ import React, { useEffect, useState, useContext } from 'react';
 import axios from 'axios';
 import CartContext from '../context/CartContext';
 import { toast } from 'react-toastify';
+import { API_URL } from '../config';
 
 const Menu = () => {
     const [foods, setFoods] = useState([]);
@@ -10,7 +11,7 @@ const Menu = () => {
     useEffect(() => {
         const fetchFood = async () => {
             try {
-                const { data } = await axios.get('http://localhost:5000/api/food');
+                const { data } = await axios.get(`${API_URL}/food`);
                 setFoods(data);
             } catch (error) {
                 console.error(error);

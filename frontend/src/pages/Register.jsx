@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import AuthContext from '../context/AuthContext';
 import axios from 'axios';
 import { toast } from 'react-toastify';
+import { API_URL } from '../config';
 
 const Register = () => {
     const [name, setName] = useState('');
@@ -21,7 +22,7 @@ const Register = () => {
                 payload.secretKey = secretKey;
             }
 
-            const { data } = await axios.post('http://localhost:5000/api/auth/register', payload);
+            const { data } = await axios.post(`${API_URL}/auth/register`, payload);
             login(data);
             toast.success('Registration Successful');
             navigate('/');
